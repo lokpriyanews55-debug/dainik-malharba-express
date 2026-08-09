@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>दैनिक मल्हारबा एक्स्प्रेस</title>
+
+  <meta name="description"
+        content="दैनिक मल्हारबा एक्स्प्रेस - महाराष्ट्रातील ताज्या बातम्या">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="topbar">
+      <button onclick="toggleMenu()">☰</button>
+
+      <div class="logo">
+        <h1>दैनिक मल्हारबा एक्स्प्रेस</h1>
+        <p>महाराष्ट्रातील ताज्या बातम्या</p>
+      </div>
+
+      <button onclick="openSearch()">🔍</button>
+    </div>
+
+    <nav id="menu">
+      <a href="#">मुख्यपृष्ठ</a>
+      <a href="#">महाराष्ट्र</a>
+      <a href="#">पंढरपूर</a>
+      <a href="#">सोलापूर</a>
+      <a href="#">राजकारण</a>
+      <a href="#">गुन्हे</a>
+      <a href="#">क्रीडा</a>
+      <a href="#">व्यवसाय</a>
+    </nav>
+  </header>
+
+  <div class="breaking">
+    <strong>ब्रेकिंग न्यूज :</strong>
+    <span>दैनिक मल्हारबा एक्स्प्रेसच्या ताज्या बातम्या</span>
+  </div>
+
+  <main>
+
+    <section class="headline">
+      <div class="headline-image">
+        <img
+          src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80"
+          alt="मुख्य बातमी">
+      </div>
+
+      <div class="headline-text">
+        <span>मुख्य बातमी</span>
+        <h2>महाराष्ट्रातील ताज्या घडामोडींचा वेगवान आढावा</h2>
+        <p>
+          राज्यातील महत्त्वाच्या बातम्या आणि स्थानिक घडामोडी
+          वाचकांपर्यंत वेगाने पोहोचविणारे न्यूज पोर्टल.
+        </p>
+      </div>
+    </section>
+
+    <section class="news-section">
+
+      <h2>ताज्या बातम्या</h2>
+
+      <div id="newsContainer">
+
+        <article class="news-card">
+          <img
+            src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=800&q=80"
+            alt="राजकारण">
+          <div>
+            <span>राजकारण</span>
+            <h3>महाराष्ट्राच्या राजकारणातील ताज्या घडामोडी</h3>
+            <p>राज्यातील महत्त्वाच्या राजकीय घडामोडी.</p>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <img
+            src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=80"
+            alt="महाराष्ट्र">
+          <div>
+            <span>महाराष्ट्र</span>
+            <h3>महाराष्ट्रातील विविध भागातील महत्त्वाच्या बातम्या</h3>
+            <p>स्थानिक प्रशासन आणि नागरिकांशी संबंधित बातम्या.</p>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <img
+            src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=800&q=80"
+            alt="पंढरपूर">
+          <div>
+            <span>पंढरपूर</span>
+            <h3>पंढरपूर तालुक्यातील ताज्या घडामोडी</h3>
+            <p>पंढरपूर आणि परिसरातील स्थानिक बातम्या.</p>
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+    <section class="about">
+
+      <h2>दैनिक मल्हारबा एक्स्प्रेस</h2>
+
+      <p>
+        महाराष्ट्रातील स्थानिक आणि राज्यस्तरीय बातम्या
+        वाचकांपर्यंत वेगाने पोहोचविणारे न्यूज पोर्टल.
+      </p>
+
+      <p>
+        <strong>संपादक : सतीश लवटे</strong>
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <h2>दैनिक मल्हारबा एक्स्प्रेस</h2>
+
+    <p>
+      © 2026 दैनिक मल्हारबा एक्स्प्रेस
+    </p>
+  </footer>
+
+  <script>
+
+    function toggleMenu() {
+      const menu = document.getElementById("menu");
+      menu.classList.toggle("show");
+    }
+
+    function openSearch() {
+      const keyword = prompt("बातमी शोधा:");
+
+      if (!keyword) return;
+
+      const cards = document.querySelectorAll(".news-card");
+
+      cards.forEach(function(card) {
+
+        const text = card.innerText.toLowerCase();
+
+        if (text.includes(keyword.toLowerCase())) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+
+      });
+    }
+
+  </script>
+
+</body>
+</html>
